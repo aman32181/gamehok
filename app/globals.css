@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #001208;
+  --color-card: #021a0d;
+  --color-card-hover: #051f10;
+  --color-border: #0a2d14;
+  --color-green: #00A155;
+  --color-green-dark: #003B1F;
+  --color-neon: #0CF285;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: #001208;
+  color: white;
+  font-family: 'Exo 2', system-ui, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #001208;
+}
+::-webkit-scrollbar-thumb {
+  background: #00A155;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0CF285;
+}
+
+/* Hide scrollbar for horizontal scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glowing star animation */
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 8px #00A155) drop-shadow(0 0 20px #00A15566); }
+  50% { filter: drop-shadow(0 0 16px #0CF285) drop-shadow(0 0 40px #0CF28540); }
+}
+
+.glow-star {
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #0CF285, #00ff88, #0CF285);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
